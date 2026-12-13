@@ -1,0 +1,43 @@
+{
+ "_comment": "fitted by scripts/fit_weights.py on dev; logistic regression, L2=0.5 (absolute), Newton/IRLS",
+ "nomenclature": {
+  "bias": -2.6549,
+  "name_sort": 0.0,
+  "name_soft": 2.6536,
+  "name_set": 2.0829,
+  "word_subst": -3.6157,
+  "attr_match": 0.0981,
+  "attr_conflict": -6.4153,
+  "attr_missing": -1.5679,
+  "pack_conflict": -4.9128,
+  "num_conflict": -5.099,
+  "unit_ok": 0.1911,
+  "unit_bad": -0.1911,
+  "group_sim": 0.6169,
+  "code_eq": 2.5,
+  "learned": 3.0
+ },
+ "counterparty": {
+  "bias": -7.0013,
+  "name_soft": 2.6258,
+  "name_set": 3.1099,
+  "name_sort": 1.9776,
+  "word_subst": -2.2037,
+  "bin_eq": 6.2873,
+  "bin_conflict": -4.1213,
+  "legal_ok": 0.8436,
+  "legal_conflict": -1.2671,
+  "code_eq": 2.5,
+  "learned": 3.0
+ },
+ "unit": {
+  "bias": -3.0653,
+  "name_set": 0.0,
+  "same_unit": 5.1418,
+  "name_soft": 0.5556,
+  "name_sort": 0.3196,
+  "word_subst": -1.5854,
+  "code_eq": 2.5,
+  "learned": 3.0
+ }
+}

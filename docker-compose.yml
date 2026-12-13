@@ -1,0 +1,15 @@
+services:
+  refmatch:
+    build: .
+    image: staiter-refmatch:1.0.0
+    ports:
+      - "${REFMATCH_PORT:-8000}:8000"
+    environment:
+      REFMATCH_UPPER: "${REFMATCH_UPPER:-}"
+      REFMATCH_LOWER: "${REFMATCH_LOWER:-}"
+      REFMATCH_API_KEY: "${REFMATCH_API_KEY:-}"
+    volumes:
+      - refmatch-data:/data
+    restart: unless-stopped
+volumes:
+  refmatch-data:

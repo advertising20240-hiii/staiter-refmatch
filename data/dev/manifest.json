@@ -1,0 +1,54 @@
+{
+  "name": "dev",
+  "files": [
+    {
+      "entity_type": "nomenclature",
+      "role": "existing",
+      "path": "existing_nomenclature.csv",
+      "source": "STAITER"
+    },
+    {
+      "entity_type": "counterparty",
+      "role": "existing",
+      "path": "existing_counterparties.csv",
+      "source": "STAITER"
+    },
+    {
+      "entity_type": "unit",
+      "role": "existing",
+      "path": "existing_units.csv",
+      "source": "STAITER"
+    },
+    {
+      "entity_type": "nomenclature",
+      "role": "incoming",
+      "path": "incoming_1c_nomenclature.csv",
+      "source": "1C"
+    },
+    {
+      "entity_type": "nomenclature",
+      "role": "incoming",
+      "path": "incoming_excel_nomenclature.xlsx",
+      "source": "Excel"
+    },
+    {
+      "entity_type": "counterparty",
+      "role": "incoming",
+      "path": "incoming_1c_counterparties.csv",
+      "source": "1C"
+    },
+    {
+      "entity_type": "counterparty",
+      "role": "incoming",
+      "path": "incoming_excel_counterparties.xlsx",
+      "source": "Excel"
+    },
+    {
+      "entity_type": "unit",
+      "role": "incoming",
+      "path": "incoming_1c_units.csv",
+      "source": "1C"
+    }
+  ],
+  "truth": "truth.csv"
+}

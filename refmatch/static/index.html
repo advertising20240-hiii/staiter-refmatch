@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STAITER RefMatch — сопоставление справочников</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header>
+  <div class="brand"><b>STAITER</b> RefMatch <span class="muted">сопоставление справочников 1С / Excel</span></div>
+  <div class="who">
+    <label>Сотрудник <input id="user" placeholder="ФИО или логин" size="16"></label>
+    <span id="health" class="muted"></span>
+  </div>
+</header>
+<nav>
+  <button data-tab="upload" class="active">Загрузка</button>
+  <button data-tab="review">Ручная проверка <span id="qcount" class="pill"></span></button>
+  <button data-tab="results">Результаты</button>
+  <button data-tab="decisions">Решения</button>
+  <button data-tab="settings">Настройки и словари</button>
+  <button data-tab="audit">Журнал</button>
+</nav>
+<main>
+<section id="upload" class="tab active">
+  <div class="grid2">
+    <div class="card">
+      <h3>1. Существующий справочник STAITER</h3>
+      <p class="muted">Записи, с которыми сопоставляются загрузки. CSV или XLSX; колонки распознаются по заголовкам.</p>
+      <form id="refForm">
+        <select name="entity_type">
+          <option value="nomenclature">Номенклатура</option><option value="counterparty">Контрагенты</option><option value="unit">Единицы измерения</option>
+        </select>
+        <input type="file" name="file" accept=".csv,.xlsx" required>
+        <select name="mode"><option value="replace">заменить</option><option value="upsert">дополнить</option></select>
+        <button>Загрузить справочник</button>
+      </form>
+      <div id="refOut" class="out"></div>
+    </div>
+    <div class="card">
+      <h3>2. Загрузка из 1С или Excel</h3>
+      <p class="muted">Каждая запись получает статус: сопоставлено, ручная проверка или новая — с оценкой и объяснением.</p>
+      <form id="impForm">
+        <select name="entity_type">
+          <option value="nomenclature">Номенклатура</option><option value="counterparty">Контрагенты</option><option value="unit">Единицы измерения</option>
+        </select>
+        <select name="source"><option>1C</option><option>Excel</option></select>
+        <input type="file" name="file" accept=".csv,.xlsx" required>
+        <button>Сопоставить</button>
+      </form>
+      <div id="impOut" class="out"></div>
+    </div>
+  </div>
+</section>
+
+<section id="review" class="tab">
+  <div class="toolbar">
+    <select id="rvType"><option value="">все справочники</option><option value="nomenclature">номенклатура</option><option value="counterparty">контрагенты</option><option value="unit">единицы</option></select>
+    <button id="rvReload">Обновить</button>
+    <span class="muted">Записи между порогами, с несопоставимыми единицами, неоднозначные и с отменёнными решениями.</span>
+  </div>
+  <div id="rvList"></div>
+</section>
+
+<section id="results" class="tab">
+  <div class="toolbar">
+    <select id="resImport"></select>
+    <select id="resStatus"><option value="">все статусы</option><option value="match">сопоставлено</option><option value="review">на проверке</option><option value="new">новые</option></select>
+    <button id="resReload">Показать</button>
+    <a id="resCsv" href="#">CSV</a> · <a id="resXlsx" href="#">XLSX</a>
+    <button id="resConfirm" class="secondary">Подтвердить все автоматические сопоставления</button>
+  </div>
+  <div id="resSummary" class="out"></div>
+  <div id="resTable"></div>
+</section>
+
+<section id="decisions" class="tab">
+  <div class="toolbar"><select id="decActive"><option value="">все</option><option value="true">действующие</option><option value="false">отменённые</option></select><button id="decReload">Обновить</button></div>
+  <div id="decTable"></div>
+</section>
+
+<section id="settings" class="tab">
+  <div class="grid2">
+    <div class="card">
+      <h3>Пороги</h3>
+      <p class="muted">Оценка ≥ верхнего — предложить сопоставление; между порогами — ручная проверка; ниже нижнего — новая запись.</p>
+      <form id="thForm">
+        <label>Нижний <input name="lower" type="number" step="0.01" min="0" max="1"></label>
+        <label>Верхний <input name="upper" type="number" step="0.01" min="0" max="1"></label>
+        <button>Сохранить</button>
+      </form>
+      <h3>Проверка нормализации</h3>
+      <form id="normForm"><input name="text" size="40" value="Күкірт қышқылы техн. 93% (м/б 25кг)"><button>Показать</button></form>
+      <pre id="normOut" class="out"></pre>
+      <h3>Пересчёт единиц</h3>
+      <form id="convForm"><input name="from" size="6" value="т"> → <input name="to" size="6" value="кг"><button>Коэффициент</button></form>
+      <div id="convOut" class="out"></div>
+    </div>
+    <div class="card">
+      <h3>Словари</h3>
+      <form id="dictForm">
+        <select name="kind">
+          <option value="abbreviation">Сокращения</option><option value="kk_word">Казахские слова → русские</option>
+          <option value="kk_phrase">Казахские фразы → русские</option><option value="legal_form">Организационно-правовые формы</option>
+          <option value="unit_alias">Синонимы единиц (значение — ключ единицы: kg, t, pcs…)</option>
+        </select><br>
+        <input name="key" placeholder="сокращение, напр. «сод.кальц.»" required>
+        <input name="value" placeholder="расшифровка" required>
+        <button>Добавить</button>
+      </form>
+      <div id="dictOut"></div>
+    </div>
+  </div>
+</section>
+
+<section id="audit" class="tab">
+  <div class="toolbar"><button id="auReload">Обновить</button></div>
+  <div id="auTable"></div>
+</section>
+</main>
+<div id="toast"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
